@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TimePicker } from "@/components/time-picker";
 import { notFound } from "next/navigation";
 import { canEditEvent } from "@/lib/access";
 import { requireOrg } from "@/lib/dashboard";
@@ -39,9 +40,9 @@ export default async function EventEditor({ params, searchParams }: { params: Pr
                 <Field label="Event type"><Select name="type" defaultValue={e.type}>{EVENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</Select></Field>
                 <Field label="Name shown to guests"><Input name="name" defaultValue={e.name} required placeholder="e.g. Nikkah" /></Field>
                 <Field label="Date"><Input type="date" name="date" defaultValue={e.date} required /></Field>
-                <div className="grid grid-cols-2 gap-3">
-                  <Field label="Starts"><Input type="time" name="startTime" defaultValue={e.startTime} /></Field>
-                  <Field label="Ends"><Input type="time" name="endTime" defaultValue={e.endTime} /></Field>
+                <div className="flex flex-wrap gap-x-6 gap-y-4 sm:col-span-2">
+                  <Field group label="Starts"><TimePicker name="startTime" label="Starts" defaultValue={e.startTime} /></Field>
+                  <Field group label="Ends"><TimePicker name="endTime" label="Ends" defaultValue={e.endTime} /></Field>
                 </div>
                 <Field label="Venue"><Input name="venueName" defaultValue={e.venueName} /></Field>
                 <Field label="Address"><Input name="address" defaultValue={e.address} /></Field>
