@@ -1,5 +1,6 @@
 "use client";
 
+import { TimePicker } from "@/components/time-picker";
 import { useState, useTransition } from "react";
 import { Check, Eye, EyeOff, Lock, Plus, X } from "lucide-react";
 import { cn, EVENT_TYPES, TRADITIONS } from "@/lib/format";
@@ -191,10 +192,10 @@ export function OnboardingWizard({ action, userName }: { action: (i: OnboardingI
             <p className="mt-2 text-sm text-muted">A date is enough for now. Fill in venues whenever you&apos;re ready.</p>
             <div className="mt-6 space-y-5">
               {keys.map((t) => (
-                <div key={t} className="grid gap-3 rounded-2xl bg-cream/40 p-4 sm:grid-cols-[1fr_160px_110px]">
+                <div key={t} className="grid gap-3 rounded-2xl bg-cream/40 p-4 sm:grid-cols-[1fr_160px_auto]">
                   <Field label="Event name"><Input value={ev(t).name} onChange={(e) => setEv(t, { name: e.target.value })} /></Field>
                   <Field label="Date"><Input type="date" value={ev(t).date} onChange={(e) => setEv(t, { date: e.target.value })} required /></Field>
-                  <Field label="Time"><Input type="time" value={ev(t).startTime} onChange={(e) => setEv(t, { startTime: e.target.value })} /></Field>
+                  <Field group label="Time"><TimePicker value={ev(t).startTime} onChange={(v) => setEv(t, { startTime: v })} /></Field>
                   <Field label="Venue"><Input value={ev(t).venueName} onChange={(e) => setEv(t, { venueName: e.target.value })} placeholder="Venue name" /></Field>
                   <Field label="Address" className="sm:col-span-2"><Input value={ev(t).address} onChange={(e) => setEv(t, { address: e.target.value })} /></Field>
                 </div>
